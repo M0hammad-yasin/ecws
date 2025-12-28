@@ -1,9 +1,11 @@
-import Hero from './components/Hero'
+import Hero from './components/hero/Hero'
+import FeaturedProducts from './components/FeaturedProduct/FeaturedProducts'
 
 function App() {
   return (
     <>
       <Hero />
+      <FeaturedProducts />
     </>
   )
 }

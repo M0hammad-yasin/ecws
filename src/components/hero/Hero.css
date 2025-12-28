@@ -1,0 +1,209 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--primary-bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+.hero-container {
+  display: flex;
+  flex-direction: column;
+  /* min-height: 100vh; */
+  background: radial-gradient(circle at 10% 20%, rgb(10, 10, 26) 0%, rgb(20, 10, 40) 90%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 5%;
+  z-index: 10;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  width: 50px;
+  height: 50px;
+  /* Placeholder for the FV logo shape */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 10px var(--accent-color);
+  border-radius: 8px;
+  /* Slightly rounded corners */
+}
+
+/* SVG Logo Styling */
+.logo-svg {
+  height: 40px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 500;
+  transition: color 0.3s ease;
+  font-family: var(--font-heading);
+  letter-spacing: 1px;
+}
+
+.nav-links li a:hover {
+  color: var(--accent-color);
+  text-shadow: 0 0 5px var(--accent-color);
+}
+
+.dropdown-arrow {
+  font-size: 0.8em;
+  margin-left: 0.3rem;
+}
+
+/* Hero Content */
+.hero-content {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  position: relative;
+  z-index: 5;
+}
+
+.text-section {
+  max-width: 50%;
+}
+
+.headline {
+  font-size: 4rem;
+  line-height: 1.2;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+}
+
+.headline span {
+  display: block;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.btn {
+  padding: 1rem 2rem;
+  border-radius: 4px;
+  /* Angular look */
+  font-family: var(--font-heading);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #7b2cbf, #b5179e);
+  color: white;
+  border: none;
+  box-shadow: 0 0 15px rgba(123, 44, 191, 0.5);
+  clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(123, 44, 191, 0.7);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: white;
+  border: 1px solid #7b2cbf;
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+  /* Same subtle shape */
+  border-image: linear-gradient(90deg, #7b2cbf, #b5179e) 1;
+}
+
+
+.btn-secondary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #7b2cbf, #b5179e);
+  opacity: 0.1;
+  z-index: -1;
+}
+
+.btn-secondary:hover {
+  background: rgba(123, 44, 191, 0.2);
+  transform: translateY(-2px);
+  border-color: #b5179e;
+}
+
+/* Graphic Section (Right side) */
+.graphic-section {
+  position: relative;
+  width: 45%;
+  /* height: 600px; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 2rem;
+  }
+
+  .text-section {
+    max-width: 100%;
+  }
+
+  .graphic-section {
+    width: 100%;
+    height: 400px;
+    margin-top: 2rem;
+  }
+
+  .headline {
+    font-size: 2.5rem;
+  }
+
+  .navbar {
+    padding: 1rem;
+  }
+
+  .nav-links {
+    display: none;
+    /* simple hiding for mobile MVP */
+  }
+
+  .cta-buttons {
+    justify-content: center;
+  }
+}
