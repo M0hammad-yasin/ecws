@@ -39,6 +39,18 @@ const products: Product[] = [
         price: 899,
         image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?q=80&w=1964&auto=format&fit=crop"
     },
+    {
+        id: 5,
+        name: "Badminton Shoes Men (Yellow)",
+        price: 899,
+        image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?q=80&w=1964&auto=format&fit=crop"
+    },
+    {
+        id: 5,
+        name: "Badminton Shoes Men (Yellow)",
+        price: 899,
+        image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?q=80&w=1964&auto=format&fit=crop"
+    },
 ];
 
 const FeaturedProducts: React.FC = () => {
@@ -73,31 +85,33 @@ const FeaturedProducts: React.FC = () => {
 
         // Parameters for the effect
         const isActive = diff === 0;
-        const scale = isActive ? 1.15 : Math.max(0.7, 1 - absDiff * 0.15);
-        const opacity = isActive ? 1 : isVisible ? Math.max(0.3, 1 - absDiff * 0.3) : 0;
+        const scale = isActive ? 1 : Math.max(0.4, 1 - absDiff * 0.1);
+        const opacity = isActive ? 1 : isVisible ? Math.max(0.7, 1 - absDiff * 0.05) : 0;
         const zIndex = 10 - absDiff;
 
         // Translate X: Calculate offset from center
         // Center item is at 0. Items to right are positive, left negative.
         // We compress them slightly so they overlap.
-        const xOffset = diff * 260; // Adjust spacing
+        const width = `${250 - absDiff * 8}px`;
+        const spacing = absDiff === 1 ? 270 : 250;
+        const xOffset = diff * spacing; // Adjust spacing
 
         return {
             transform: `translateX(${xOffset}px) scale(${scale})`,
             zIndex: zIndex,
             opacity: opacity,
-            filter: isActive ? 'blur(0px)' : 'blur(2px)',
+            width: width,
+            filter: isActive ? 'blur(0px)' : 'blur(0.7px)',
             visibility: isVisible ? 'visible' : 'hidden', // Hide items wrapped far behind
-            pointerEvents: isActive ? 'auto' : 'none', // Only active item clickable
         } as React.CSSProperties;
     };
 
     return (
-        <section className="relative py-24 px-4 overflow-hidden min-h-[600px] flex flex-col justify-center items-center bg-transparent">
+        <section className="relative py-18 px-4 overflow-hidden min-h-[400px] flex flex-col justify-center items-center bg-transparent">
             {/* Background Ambience */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-                <div className="absolute top-[20%] left-[20%] w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[100px]"></div>
-                <div className="absolute bottom-[20%] right-[20%] w-[500px] h-[500px] bg-cyan-600/20 rounded-full blur-[100px]"></div>
+                <div className="absolute top-[20%] left-[20%] w-[300px] h-[300px] bg-purple-600/20 rounded-full blur-[100px]"></div>
+                <div className="absolute bottom-[20%] right-[20%] w-[300px] h-[300px] bg-cyan-600/20 rounded-full blur-[100px]"></div>
             </div>
 
             <div className="container mx-auto relative z-10 flex flex-col items-center">
@@ -106,7 +120,7 @@ const FeaturedProducts: React.FC = () => {
                 </h2>
 
                 {/* Carousel Container */}
-                <div className="relative w-full max-w-4xl h-[450px] flex justify-center items-center perspective-[1000px]">
+                <div className="relative w-full max-w-4xl h-[400px] flex justify-center items-center perspective-[1000px]">
                     {products.map((product, index) => {
                         const styles = getStyles(index);
                         const isActive = index === activeIndex;
@@ -114,16 +128,16 @@ const FeaturedProducts: React.FC = () => {
                         return (
                             <div
                                 key={product.id}
-                                className="absolute w-[250px] transition-all duration-500 ease-out origin-center top-0 will-change-transform"
+                                className="absolute transition-all duration-500 ease-out origin-center top-0 will-change-transform"
                                 style={styles}
                             >
                                 {/* Card Body */}
-                                <div className={`relative h-[360px] p-[1px] transition-all duration-300 rounded-2xl overflow-hidden clip-path-custom ${isActive ? 'shadow-[0_0_50px_rgba(34,211,238,0.3)]' : ''}`}>
+                                <div className={`relative h-[360px] p-[1px] transition-all duration-300 rounded-2xl overflow-hidden ${isActive ? 'shadow-[0_0_20px_rgba(34,211,238,0.3)]' : ''}`}>
                                     {/* Border Gradient */}
-                                    <div className={`absolute inset-0 bg-gradient-to-tr ${isActive ? 'from-cyan-500 via-white/50 to-purple-500' : 'from-slate-700 to-slate-800'} transition-colors duration-500`}></div>
+                                    <div className={`absolute h-full inset-0 bg-gradient-to-tr from-blue-900 to-purple-900 transition-colors duration-500`}></div>
 
                                     {/* Inner Content */}
-                                    <div className="relative h-full bg-slate-900/90 backdrop-blur-xl m-[1px] rounded-2xl flex flex-col overflow-hidden">
+                                    <div className="relative h-full bg-slate-900/90 m-[1px] rounded-2xl flex flex-col overflow-hidden">
 
                                         {/* Image Area */}
                                         <div className="relative h-[65%] w-full flex items-center justify-center p-4 overflow-hidden group">
@@ -153,12 +167,8 @@ const FeaturedProducts: React.FC = () => {
                                                 </span>
                                                 <button
                                                     className={`
-                                                        p-2 rounded-full transition-all duration-300
-                                                        ${isActive
-                                                            ? 'bg-cyan-500 text-white shadow-[0_0_15px_rgba(6,182,212,0.5)] hover:bg-cyan-400 hover:scale-105'
-                                                            : 'bg-slate-700 text-slate-400 cursor-not-allowed'}
+                                                        p-2 rounded-full transition-all duration-300 bg-cyan-500 text-white shadow-[0_0_15px_rgba(6,182,212,0.5)] hover:bg-cyan-400 hover:scale-105 cursor-pointer
                                                     `}
-                                                    disabled={!isActive}
                                                 >
                                                     <ShoppingCart size={20} />
                                                 </button>
@@ -172,30 +182,31 @@ const FeaturedProducts: React.FC = () => {
                 </div>
 
                 {/* Controls */}
-                <div className="flex gap-8 mt-16 z-20">
+                <div className="absolute top-[45%] left-[-10px] ">
                     <button
                         onClick={prevSlide}
-                        className="p-4 rounded-full bg-slate-800/80 border border-slate-700 text-white hover:bg-cyan-500 hover:border-cyan-500 hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all duration-300 group"
+                        className="p-2 h-[6rem] rounded-r-3xl bg-gradient-to-r from-cyan-800 to-slate-800 z-10 border border-slate-700 text-white hover:text-blue-800 hover:bg-cyan-500 hover:border-cyan-500 hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all duration-300 group cursor-pointer"
                     >
-                        <ChevronLeft size={24} className="group-hover:-translate-x-1 transition-transform" />
-                    </button>
+                        <ChevronLeft />
+                    </button></div>
+                <div className="absolute top-[45%] right-[-10px] ">
                     <button
                         onClick={nextSlide}
-                        className="p-4 rounded-full bg-slate-800/80 border border-slate-700 text-white hover:bg-cyan-500 hover:border-cyan-500 hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all duration-300 group"
+                        className="p-2 h-[6rem] rounded-l-3xl bg-gradient-to-r from-slate-800 to-cyan-800 z-10 border border-slate-700 text-white hover:text-blue-800 hover:bg-cyan-500 hover:border-cyan-500 hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all duration-300 group cursor-pointer"
                     >
-                        <ChevronRight size={24} className="group-hover:translate-x-1 transition-transform" />
+                        <ChevronRight />
                     </button>
                 </div>
             </div>
 
-            <style>{`
+            {/* <style>{`
                 .clip-path-custom {
                     clip-path: polygon(0 15px, 15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
                 }
                 .perspective-[1000px] {
                     perspective: 1000px;
                 }
-            `}</style>
+            `}</style> */}
         </section>
     );
 };
